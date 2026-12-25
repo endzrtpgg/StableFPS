@@ -8,7 +8,7 @@ A client-side Fabric performance mod for Minecraft Java 1.21.11. Its current opt
 - Configuration is created at `config/stablefps.json` on first launch.
 - Set `maxParticlesPerTick` to a value from `1` to `10000`; set it to `0` to disable the limit.
 - The budget counter resets at the start of each client tick and never grows beyond the configured budget.
-- The admission counter is isolated in a Minecraft-independent class and has automated unit tests for limits, reset behavior, unlimited mode, and concurrent requests.
+- The admission counter and configuration-value validation are isolated in Minecraft-independent classes. Automated unit tests cover limits, reset behavior, unlimited mode, concurrent requests, and configuration boundaries.
 - No FPS monitor, overlay, or statistics are displayed.
 - World render distance is never changed automatically.
 
