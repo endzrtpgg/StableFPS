@@ -1,20 +1,39 @@
 # StableFPS
 
-A client-side Fabric performance mod for Minecraft Java 1.21.11.
+A client-side Fabric performance mod for Minecraft Java 1.21.11. Its current optimization is deliberately small and conservative: it limits incoming particle additions to reduce particle-heavy workload spikes.
 
 ## Implemented
-- Configurable per-tick particle budget: defaults to 500 particles per game tick. Edit `config/stablefps.json`; use a value from 1 to 10000, or `0` to disable the limit.
-- No FPS monitor, overlay, or statistics.
-- Never changes the world render distance automatically.
 
-## Planned optimization areas
-These are goals, not completed features:
-- Entity workload: investigate safe client-side optimizations that do not break entity behavior or visibility.
-- Chunk workload: avoid duplicating Sodium's chunk renderer; investigate only compatible work outside Sodium's responsibility.
-- Memory pressure: avoid unsafe manual garbage-collection tricks and duplicate FerriteCore's memory optimizations; investigate measurable sources of avoidable allocations.
-- Frame-time stability: evaluate changes with repeatable in-game tests rather than promising a fixed FPS.
+- Per-client-tick particle-addition budget, default **500**.
+- Configuration is created at `config/stablefps.json` on first launch.
+- Set `maxParticlesPerTick` to a value from `1` to `10000`; set it to `0` to disable the limit.
+- The budget counter resets at the start of each client tick and never grows beyond the configured budget.
+- No FPS monitor, overlay, or statistics are displayed.
+- World render distance is never changed automatically.
+
+Example configuration:
+
+```json
+{
+  "maxParticlesPerTick": 500
+}
+```
+
+**Visual trade-off:** when the budget is reached, additional particle additions during that tick are discarded. This can reduce visual effects in particle-heavy scenes. Set the value to `0` if you prefer the full particle effects.
+
+## Not implemented
+
+The following are not claimed as features because they need profiling and compatibility testing before safe implementation:
+
+- Entity workload changes: skipping or throttling entity updates can break AI, animation, interpolation, or gameplay behavior.
+- Chunk rendering changes: StableFPS does not replace or duplicate Sodium's renderer.
+- Memory management tricks: it does not force garbage collection or duplicate FerriteCore's memory optimizations.
+- Fixed-FPS or frame-time guarantees: performance depends on device, world, settings, and other installed mods.
+
+Lithium, Sodium, and FerriteCore should remain responsible for the optimizations they already provide.
 
 ## Compatibility
+
 - Minecraft: 1.21.11
 - Fabric Loader: 0.18.4 or newer
 - Java: 21
@@ -23,9 +42,11 @@ These are goals, not completed features:
 - Android launchers such as Mojo Launcher are an intended test target, not yet verified.
 
 ## Build
-Run the Gradle wrapper/build configured by this repository with Java 21. The mod JAR is written to `build/libs/`. GitHub Actions also builds the project on pushes and pull requests.
+
+Run `gradle build --no-daemon` with Java 21. The mod JAR is written to `build/libs/`. GitHub Actions builds the project on pushes, pull requests, and manual dispatches.
 
 ## Testing status
-The current project has only been verified to compile in GitHub Actions. It has not yet been tested in Minecraft or on a Galaxy A54/Android launcher. A successful build does not prove runtime compatibility or a performance improvement.
 
-StableFPS cannot guarantee 120 FPS; results depend on the device, world, settings, and other mods.
+A successful CI build verifies compilation and packaging only. It does not prove that the mod loads correctly in Minecraft, that the mixin behaves correctly at runtime, or that FPS improves. The project has not yet been verified in-game or on a Galaxy A54/Android launcher.
+
+StableFPS cannot guarantee 120 FPS. Test particle-heavy and ordinary scenes with the same world, settings, and mod list before and after enabling the mod.
