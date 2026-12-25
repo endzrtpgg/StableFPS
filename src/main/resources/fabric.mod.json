@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "stablefps",
+  "version": "${version}",
+  "name": "StableFPS",
+  "description": "A client-side performance mod focused on frame-time stability without changing render distance.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.stablefps.StableFPSClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
