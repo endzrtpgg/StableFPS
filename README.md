@@ -2,23 +2,23 @@
 
 A client-side Fabric performance mod for Minecraft Java 1.21.11.
 
-## Goals
-- Improve frame-time consistency without changing render distance.
-- Avoid unnecessary client-side work where it can be safely measured and optimized.
-- Work alongside Sodium, Lithium, and FerriteCore.
-- No FPS overlay, monitor, or in-game statistics.
+## Current features
+- Per-tick particle budget: accepts up to 500 particles per game tick to reduce particle simulation/rendering work in effects-heavy scenes.
+- No FPS monitor, overlay, or statistics.
+- Never changes render distance automatically.
 
 ## Compatibility
 - Minecraft: 1.21.11
-- Loader: Fabric
+- Fabric Loader: 0.18.4 or newer
 - Java: 21
-- Intended environment: Android launchers such as Mojo Launcher (device/runtime compatibility still needs testing).
+- Fabric API: 0.141.7+1.21.11
+- Intended to coexist with Sodium, Lithium, and FerriteCore; this combination still needs in-game testing.
+- Android launchers such as Mojo Launcher are an intended test target, not yet verified.
 
 ## Build
-Run `./gradlew build` (Windows: `gradlew.bat build`). The mod JAR is written to `build/libs/`.
+Run `gradle build` with Gradle 8.14.3 and Java 21. The mod JAR is written to `build/libs/`. GitHub Actions also builds the project on pushes and pull requests.
 
 ## Status
-Early project scaffold. Performance changes will be added only after they can be tested for correctness and measured benefit. StableFPS cannot guarantee 120 FPS; results depend on device, world, settings, and other mods.
+Early development. The particle cap is a first, deliberately small optimization. It may reduce visual particle effects during very busy scenes. More optimizations will be added only when they can be tested for correctness and measured benefit.
 
-## Important
-StableFPS does not automatically lower render distance and does not add an FPS monitor.
+StableFPS cannot guarantee 120 FPS; results depend on device, world, settings, and other mods.
