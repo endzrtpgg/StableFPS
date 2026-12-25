@@ -3,7 +3,7 @@
 A client-side Fabric performance mod for Minecraft Java 1.21.11.
 
 ## Implemented
-- Per-tick particle budget: accepts up to 500 particles per game tick to reduce particle simulation/rendering work in effects-heavy scenes.
+- Configurable per-tick particle budget: defaults to 500 particles per game tick. Edit `config/stablefps.json`; use a value from 1 to 10000, or `0` to disable the limit.
 - No FPS monitor, overlay, or statistics.
 - Never changes the world render distance automatically.
 
