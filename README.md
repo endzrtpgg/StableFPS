@@ -2,10 +2,17 @@
 
 A client-side Fabric performance mod for Minecraft Java 1.21.11.
 
-## Current features
+## Implemented
 - Per-tick particle budget: accepts up to 500 particles per game tick to reduce particle simulation/rendering work in effects-heavy scenes.
 - No FPS monitor, overlay, or statistics.
-- Never changes render distance automatically.
+- Never changes the world render distance automatically.
+
+## Planned optimization areas
+These are goals, not completed features:
+- Entity workload: investigate safe client-side optimizations that do not break entity behavior or visibility.
+- Chunk workload: avoid duplicating Sodium's chunk renderer; investigate only compatible work outside Sodium's responsibility.
+- Memory pressure: avoid unsafe manual garbage-collection tricks and duplicate FerriteCore's memory optimizations; investigate measurable sources of avoidable allocations.
+- Frame-time stability: evaluate changes with repeatable in-game tests rather than promising a fixed FPS.
 
 ## Compatibility
 - Minecraft: 1.21.11
@@ -16,9 +23,9 @@ A client-side Fabric performance mod for Minecraft Java 1.21.11.
 - Android launchers such as Mojo Launcher are an intended test target, not yet verified.
 
 ## Build
-Run `gradle build` with Gradle 8.14.3 and Java 21. The mod JAR is written to `build/libs/`. GitHub Actions also builds the project on pushes and pull requests.
+Run the Gradle wrapper/build configured by this repository with Java 21. The mod JAR is written to `build/libs/`. GitHub Actions also builds the project on pushes and pull requests.
 
-## Status
-Early development. The particle cap is a first, deliberately small optimization. It may reduce visual particle effects during very busy scenes. More optimizations will be added only when they can be tested for correctness and measured benefit.
+## Testing status
+The current project has only been verified to compile in GitHub Actions. It has not yet been tested in Minecraft or on a Galaxy A54/Android launcher. A successful build does not prove runtime compatibility or a performance improvement.
 
-StableFPS cannot guarantee 120 FPS; results depend on device, world, settings, and other mods.
+StableFPS cannot guarantee 120 FPS; results depend on the device, world, settings, and other mods.
