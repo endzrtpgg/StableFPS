@@ -8,6 +8,7 @@ A client-side Fabric performance mod for Minecraft Java 1.21.11. Its current opt
 - Configuration is created at `config/stablefps.json` on first launch.
 - Set `maxParticlesPerTick` to a value from `1` to `10000`; set it to `0` to disable the limit.
 - The budget counter resets at the start of each client tick and never grows beyond the configured budget.
+- The admission counter is isolated in a Minecraft-independent class and has automated unit tests for limits, reset behavior, unlimited mode, and concurrent requests.
 - No FPS monitor, overlay, or statistics are displayed.
 - World render distance is never changed automatically.
 
@@ -41,12 +42,12 @@ Lithium, Sodium, and FerriteCore should remain responsible for the optimizations
 - Intended to coexist with Sodium, Lithium, and FerriteCore; this combination still needs in-game testing.
 - Android launchers such as Mojo Launcher are an intended test target, not yet verified.
 
-## Build
+## Build and tests
 
-Run `gradle build --no-daemon` with Java 21. The mod JAR is written to `build/libs/`. GitHub Actions builds the project on pushes, pull requests, and manual dispatches.
+Run `gradle clean build --no-daemon` with Java 21. The build runs the JUnit tests and packages the mod JAR in `build/libs/`. GitHub Actions performs the same build on pushes, pull requests, and manual dispatches.
 
 ## Testing status
 
-A successful CI build verifies compilation and packaging only. It does not prove that the mod loads correctly in Minecraft, that the mixin behaves correctly at runtime, or that FPS improves. The project has not yet been verified in-game or on a Galaxy A54/Android launcher.
+Automated unit tests cover the particle-budget logic. A successful CI build verifies compilation, those unit tests, and packaging only. It does not prove that the mod loads correctly in Minecraft, that the mixin behaves correctly at runtime, or that FPS improves. The project has not yet been verified in-game or on a Galaxy A54/Android launcher.
 
 StableFPS cannot guarantee 120 FPS. Test particle-heavy and ordinary scenes with the same world, settings, and mod list before and after enabling the mod.
