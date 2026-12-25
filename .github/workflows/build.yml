@@ -20,8 +20,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.0'
-      - name: Build mod
-        run: gradle build --no-daemon
+      - name: Run unit tests and build mod
+        run: gradle clean build --no-daemon
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
