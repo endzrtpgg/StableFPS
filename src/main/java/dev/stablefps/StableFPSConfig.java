@@ -11,10 +11,8 @@ import java.nio.file.Path;
 
 /** Loads the small, user-editable StableFPS configuration. */
 public final class StableFPSConfig {
-    private static final int DEFAULT_PARTICLE_BUDGET = 500;
-    private static final int MAX_PARTICLE_BUDGET = 10_000;
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("stablefps.json");
-    private static int particleBudget = DEFAULT_PARTICLE_BUDGET;
+    private static int particleBudget = ParticleBudgetSettings.DEFAULT_MAX_PARTICLES_PER_TICK;
 
     private StableFPSConfig() {}
 
@@ -26,10 +24,11 @@ public final class StableFPSConfig {
         try {
             JsonObject json = JsonParser.parseString(Files.readString(CONFIG_PATH, StandardCharsets.UTF_8)).getAsJsonObject();
             int configured = json.has("maxParticlesPerTick")
-                    ? json.get("maxParticlesPerTick").getAsInt() : DEFAULT_PARTICLE_BUDGET;
-            particleBudget = Math.max(0, Math.min(MAX_PARTICLE_BUDGET, configured));
+                    ? json.get("maxParticlesPerTick").getAsInt()
+                    : ParticleBudgetSettings.DEFAULT_MAX_PARTICLES_PER_TICK;
+            particleBudget = ParticleBudgetSettings.normalize(configured);
         } catch (Exception exception) {
-            particleBudget = DEFAULT_PARTICLE_BUDGET;
+            particleBudget = ParticleBudgetSettings.DEFAULT_MAX_PARTICLES_PER_TICK;
             StableFPSClient.LOGGER.warn("Could not read stablefps.json; using the default particle budget.", exception);
             save();
         }
