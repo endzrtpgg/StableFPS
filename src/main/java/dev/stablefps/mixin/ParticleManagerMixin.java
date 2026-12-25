@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ParticleManagerMixin {
     @Inject(method = "addParticle(Lnet/minecraft/client/particle/Particle;)V", at = @At("HEAD"), cancellable = true)
     private void stablefps$limitParticles(Particle particle, CallbackInfo ci) {
-        if (!StableFPSClient.tryAcquireParticleSlot(StableFPSConfig.getMaxParticlesPerTick())) {
+        if (!StableFPSClient.PARTICLE_BUDGET.tryAcquire(StableFPSConfig.getMaxParticlesPerTick())) {
             ci.cancel();
         }
     }
